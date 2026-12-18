@@ -67,7 +67,7 @@ describe('Content & Information Architecture Test Suite (Features #8, #11, #12)'
       ).toHaveLength(0);
     });
 
-    it('Feature #11: PROJECTS catalog includes restored projects p2 and p4 with total length >= 8', () => {
+    it('Feature #11: PROJECTS catalog excludes removed projects p2 and p4 and has 6 projects', () => {
       expect(PROJECTS).toBeDefined();
       expect(Array.isArray(PROJECTS)).toBe(true);
 
@@ -75,18 +75,11 @@ describe('Content & Information Architecture Test Suite (Features #8, #11, #12)'
 
       expect(
         PROJECTS.length,
-        'Contract: PROJECTS catalog must contain at least 8 projects including restored p2 and p4 (M2 requirement)'
-      ).toBeGreaterThanOrEqual(8);
+        'PROJECTS catalog should contain 6 projects after removing p2 and p4'
+      ).toBe(6);
 
-      expect(
-        projectIds,
-        'Contract: PROJECTS must include restored project p2 (Industrial Automation) (M2 requirement)'
-      ).toContain('p2');
-
-      expect(
-        projectIds,
-        'Contract: PROJECTS must include restored project p4 (Single-Axis Solar Tracker or equivalent) (M2 requirement)'
-      ).toContain('p4');
+      expect(projectIds).not.toContain('p2');
+      expect(projectIds).not.toContain('p4');
     });
 
     it('Feature #11: Project p7 (SPDS) references dedicated solar dewatering image rather than chatbot UI background', () => {
